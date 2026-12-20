@@ -19,7 +19,11 @@ init :: proc() {
 		rl.SetConfigFlags({.MSAA_4X_HINT})
 	}
 
-	rl.InitWindow(1280, 720, "BS-Odin")
+	when ODIN_PLATFORM_SUBTARGET == .Android {
+		rl.InitWindow(0, 0, "BS-Odin")
+	} else {
+		rl.InitWindow(1280, 720, "BS-Odin")
+	}
 	rl.InitAudioDevice()
 
 	when ODIN_OS != .JS {

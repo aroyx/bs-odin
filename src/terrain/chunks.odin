@@ -4,7 +4,6 @@ import "../camera"
 import "../utils"
 
 import "core:fmt"
-import "core:math/linalg"
 import "core:mem"
 
 import "thirdparty:imgui"

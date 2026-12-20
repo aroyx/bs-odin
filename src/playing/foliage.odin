@@ -1,5 +1,6 @@
 package playing
 
+import "core:fmt"
 import "core:math/rand"
 import "core:time"
 
@@ -17,14 +18,15 @@ foliage_textures: [dynamic]rl.Texture
 loadFoliage :: proc() {
 	foliage_textures = make([dynamic]rl.Texture)
 
-	files := rl.LoadDirectoryFiles("res/images/foliage")
+    file_src := "res/images/foliage"
 
-	for i in 0 ..< files.count {
-		path := files.paths[i]
+	for i in 0 ..< 50 {
+		path := fmt.ctprintf("%s/foliagePack_%03d.png", file_src, i)
 
-		if !rl.FileExists(path) do continue
+        tex := rl.LoadTexture(path)
+        if tex.id == 0 do continue
 
-		append(&foliage_textures, rl.LoadTexture(path))
+		append(&foliage_textures, tex)
 	}
 
 	for i in 0 ..< utils.GRID_SIZE {

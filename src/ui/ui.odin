@@ -60,7 +60,10 @@ render :: proc() {
 	}
 
 	ImGuiRender()
-	renderMouse()
+
+    when ODIN_PLATFORM_SUBTARGET != .Android {
+        renderMouse()
+    }
 }
 
 tick :: proc() {

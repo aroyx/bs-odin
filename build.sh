@@ -19,8 +19,9 @@ EMSCRIPTEN_SDK_DIR="$HOME/repos/emsdk"
 
 for arg in "$@"; do
     case $arg in
-        client|c)    EXE="bs_odin"         ;;
+        client|c)    EXE="bs_odin"        ;;
         wasm|w)      EXE="wasm"           ;;
+        android|a)   EXE="android"        ;;
         run|r)       MODE="run"           ;;
         build|b)     MODE="build"         ;;
         release|rel) BUILD_TYPE="release" ;;
@@ -35,12 +36,15 @@ elif [[ "$EXE" == "wasm" ]]; then
     SRC_DIR="src/main/web"
     FLAGS+=" -define:IMGUI=false"
     FLAGS+=" -target:js_wasm32 -build-mode:obj -no-entry-point -define:RAYLIB_WASM_LIB=env.o -define:RAYGUI_WASM_LIB=env.o"
+elif [[ "$EXE" == "android" ]]; then
+    SRC_DIR="src/main/android"
+    FLAGS+=" -define:IMGUI=false"
 fi
 
 OUT_DIR="bin/$BUILD_TYPE/$EXE"
 if [[ "$BUILD_TYPE" == "" ]]; then
     OUT_DIR="bin/$EXE"
-    if [[ "$EXE" != "wasm" ]]; then
+    if [[ "$EXE" != "wasm" && "$EXE" != "android" ]]; then
         FLAGS+=" -define:IMGUI=true"
     fi
 fi
@@ -57,7 +61,7 @@ elif [[ "$BUILD_TYPE" == "debug" ]]; then
 fi
 
 # Build Tracy
-if [[ "$ENABLE_TRACY" == true && "$EXE" != "wasm" ]]; then
+if [[ "$ENABLE_TRACY" == true && "$EXE" != "wasm" && "$EXE" != "android" ]]; then
     if [[ ! -f "thirdparty/tracy/tracy.so" ]]; then
         echo "Building Tracy library"
         (cd "thirdparty/tracy/" && c++ -DTRACY_ENABLE -O2 tracy/public/TracyClient.cpp -shared -fPIC -o tracy.so)
@@ -91,6 +95,23 @@ if [[ "$EXE" == "wasm" ]]; then
         # For debugging: Add `-g` to `emcc` (gives better error callstack in chrome)
         emcc -o $OUT_DIR/index.html $FILES $EMCC_FLAGS
         rm $OUT_DIR/game.wasm.obj
+    fi
+elif [[ "$EXE" == "android" ]]; then
+    export ODIN_ANDROID_SDK=/opt/android-sdk
+    export ODIN_ANDROID_NDK=/opt/android-ndk/
+
+    # odin build . -target:linux_arm64 -subtarget:android -minimum-os-version:29 -build-mode:shared -out:app/lib/arm64-v8a/libtriangle.so
+
+    echo odin build $SRC_DIR $COLLECTION $FLAGS -no-entry-point -extra-linker-flags:-Wl,--wrap=fopen,-u,ANativeActivity_onCreate,--defsym=main=odin_main -target:linux_arm64 -subtarget:android -minimum-os-version:29 -build-mode:shared -out:android/app/lib/arm64-v8a/libbsodin.so
+    odin build $SRC_DIR $COLLECTION $FLAGS -no-entry-point -extra-linker-flags:-Wl,--wrap=fopen,-u,ANativeActivity_onCreate,--defsym=main=odin_main -target:linux_arm64 -subtarget:android -minimum-os-version:29 -build-mode:shared -out:android/app/lib/arm64-v8a/libbsodin.so
+
+    if [[ $? == 0 ]]; then
+        mkdir -p android/app/assets
+        rm -rf android/app/assets/res
+        cp -r res android/app/assets/res
+
+        echo odin bundle android android/app -minimum-os-version:29 -out:bs_odin.apk -android-keystore:$ODIN_ANDROID_SDK/debug.keystore -android-keystore-password:android
+        odin bundle android android/app -minimum-os-version:29 -out:bs_odin.apk -android-keystore:$ODIN_ANDROID_SDK/debug.keystore -android-keystore-password:android
     fi
 else
     if [[ "$MODE" == "run" ]]; then

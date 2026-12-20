@@ -25,9 +25,9 @@ icon_font: rl.Font
 
 @(private)
 initFonts :: proc() {
-	font[.SMALL] = rl.LoadFontEx("./res/fonts/supercell.otf", i32(font_sizes[.SMALL]), nil, 0)
-	font[.MEDIUM] = rl.LoadFontEx("./res/fonts/supercell.otf", i32(font_sizes[.MEDIUM]), nil, 0)
-	font[.LARGE] = rl.LoadFontEx("./res/fonts/supercell.otf", i32(font_sizes[.LARGE]), nil, 0)
+	font[.SMALL] = rl.LoadFontEx("res/fonts/supercell.otf", i32(font_sizes[.SMALL]), nil, 0)
+	font[.MEDIUM] = rl.LoadFontEx("res/fonts/supercell.otf", i32(font_sizes[.MEDIUM]), nil, 0)
+	font[.LARGE] = rl.LoadFontEx("res/fonts/supercell.otf", i32(font_sizes[.LARGE]), nil, 0)
 
 	icon_codepoints := [?]rune {
 		0xe048, // ICON_LUCIDE_ARROW_LEFT
@@ -43,7 +43,7 @@ initFonts :: proc() {
 	}
 
 	icon_font = rl.LoadFontEx(
-		"./res/fonts/lucide.ttf",
+		"res/fonts/lucide.ttf",
 		32,
 		&icon_codepoints[0],
 		len(icon_codepoints),

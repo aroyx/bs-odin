@@ -2,5 +2,9 @@ bin/
 idea.txt
 .ignore
 imgui.ini
+android/app/assets/ 
+android/app/lib/arm64-v8a/*
+bs_odin.apk
+bs_odin.apk.idsig
 thirdparty/tracy/tracy/
 thirdparty/tracy/tracy.so
