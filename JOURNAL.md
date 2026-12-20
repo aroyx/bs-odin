@@ -1403,3 +1403,20 @@ I love this prject a lot and it hurts to not play this anymore.
 
 This game still has a lot of features that I want to work on, but not now anymore. I will come back to this project later again, maybe when I grow up and am layed off from my job due to ai or smth
 Till then bye!
+
+# Devlog #34
+Okay, so my friend Shibam told me that his Android Developer account will get suspended for inactivity in February. Since he's busy with academics. I the truly trusted friend came to help him :)
+
+JK I just wanted to work on this and port it to android
+
+In a nutshell. This sucked ass. I saw a video about new Android support by Odin. That was really good for me, but I had to do a lot more by myself too...
+
+1. I compiled Box2D and Raylib by myself for Android
+2. Changed source code to use my new libraries
+3. Link other fucking libraries that Raylib needs
+4. `./res/fonts/lucide.ttf` doesn't work. Guess what `res/fonts/lucide.tft` works. WTAF WHY
+5. Did you see the diff in build.sh? That is fucking atrocious. Fuck me. AAAAAAAAAAAHHHHHHhh
+6. This thing(android build) doesn't work in any other ppls laptop.
+
+
+I spent the entire day Googling, looking at a LOT of other ppls code and tutorials.

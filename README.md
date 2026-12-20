@@ -66,6 +66,7 @@ Follow these steps to build this game. On Linux or MacOS. I am not a Windows use
 
 > [!NOTE] 
 > You won't be able to build this for Web (WASM), because I for WASM to build I had to make some changes to the Box2D library that is bundled with Odin.
+> You won't be able to build this for Android either. I made a heck ton of changes to the Odin source code. Check Journal #34
 
 > [!WARNING]
 > This has been only tested to be working in Linux, if you face problems building this application in your device lemme know in issues, and I'll defo fix it!
@@ -78,8 +79,8 @@ git clone --depth=1 https://github.com/aroyx/bs-odin && cd bs-odin
 
 2. Install Dependencies
 
-- [Odin vdev-2026-07 installation](https://github.com/odin-lang/Odin/releases/tag/dev-2026-07), [Odin Install Help](https://odin-lang.org/docs/install/)
-- [Raylib v5.5](https://github.com/raysan5/raylib/releases#release-5.5)
+- [Odin vdev-2026-12 installation](https://github.com/odin-lang/Odin/releases/tag/dev-2026-12), [Odin Install Help](https://odin-lang.org/docs/install/)
+- [Raylib v6.2](https://github.com/raysan5/raylib/releases#release-6.2)
 - [Python 3](https://www.python.org/downloads/) - Required for imgui bindings
 
 Make sure they are in your **PATH**!
