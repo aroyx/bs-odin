@@ -23,7 +23,9 @@ parseScml :: proc() {
 	copy(bytes, raw[:fileSize])
 	defer delete(bytes)
 
-	doc, err := xml.parse_bytes(bytes)
+    opts := xml.DEFAULT_OPTIONS
+    opts.flags += {.Trim_Whitespace}
+	doc, err := xml.parse_bytes(bytes, opts)
 	if !handleXmlErrors(err) {
 		return
 	}
@@ -44,7 +46,8 @@ parseScml :: proc() {
 parseRoot :: proc(doc: ^xml.Document, id: xml.Element_ID) {
 	root := &doc.elements[id]
 	for child_val in root.value {
-		child_id := child_val.(xml.Element_ID)
+		child_id, ok := child_val.(xml.Element_ID)
+        if !ok do continue
 
 		child_node := &doc.elements[child_id]
 
@@ -296,9 +299,6 @@ handleXmlErrors :: proc(err: xml.Error) -> bool {
 
 	// a single regex to rule them all. This is why neovim is fun. Took me a while to cook this up but it works and the dopamine is worth it
 	// '<,'>s/\v(\w+).*/case .\1: fmt.println("XML Error: \U\1!")
-	case .General_Error:
-		fmt.println("XML Error: GENERAL_ERROR!")
-
 	case .Unexpected_Token:
 		fmt.println("XML Error: UNEXPECTED_TOKEN!")
 
@@ -341,17 +341,11 @@ handleXmlErrors :: proc(err: xml.Error) -> bool {
 	case .Unclosed_Comment:
 		fmt.println("XML Error: UNCLOSED_COMMENT!")
 
-	case .Comment_Before_Root_Element:
-		fmt.println("XML Error: COMMENT_BEFORE_ROOT_ELEMENT!")
-
 	case .Invalid_Sequence_In_Comment:
 		fmt.println("XML Error: INVALID_SEQUENCE_IN_COMMENT!")
 
 	case .Unsupported_Version:
 		fmt.println("XML Error: UNSUPPORTED_VERSION!")
-
-	case .Unsupported_Encoding:
-		fmt.println("XML Error: UNSUPPORTED_ENCODING!")
 
 	case .Unhandled_Bang:
 		fmt.println("XML Error: UNHANDLED_BANG!")
@@ -361,6 +355,12 @@ handleXmlErrors :: proc(err: xml.Error) -> bool {
 
 	case .Conflicting_Options:
 		fmt.println("XML Error: CONFLICTING_OPTIONS!")
+
+	case .Allocation_Failed:
+		fmt.println("XML Error: ALLOCATION_FAILED!")
+
+	case .Unknown_Entity:
+		fmt.println("XML Error: UNKNOWN_ENTITY!")
 	}
 
 	if err != .None do return false

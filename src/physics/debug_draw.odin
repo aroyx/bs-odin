@@ -15,7 +15,7 @@ drawPhysics :: proc() {
 	tracy.ZoneN("Box2d Debug Draw")
 
 	if camera.state.cs <= 0 { 	// camera is not initialised
-		debug_draw_config.useDrawingBounds = false
+		debug_draw_config.drawBounds = false
 		box2d.World_Draw(phyWorld, &debug_draw_config)
 		return
 	}
@@ -34,7 +34,7 @@ drawPhysics :: proc() {
 		upperBound = {right, bottom},
 	}
 
-	debug_draw_config.useDrawingBounds = true
+	debug_draw_config.drawBounds = true
 
 	camTopLeft: [2]f32 = {
 		math.clamp(
@@ -75,7 +75,7 @@ initDebugDraw :: proc() {
 	debug_draw_config.DrawCircleFcn = DrawCircleFcn
 	debug_draw_config.DrawSolidCircleFcn = DrawSolidCircleFcn
 	debug_draw_config.DrawSolidCapsuleFcn = DrawSolidCapsuleFcn
-	debug_draw_config.DrawSegmentFcn = DrawSegmentFcn
+	debug_draw_config.DrawLineFcn = DrawLineFcn
 	debug_draw_config.DrawTransformFcn = DrawTransformFcn
 	debug_draw_config.DrawPointFcn = DrawPointFcn
 	debug_draw_config.DrawStringFcn = DrawStringFcn
@@ -111,6 +111,7 @@ hexToCol :: proc(pCol: box2d.HexColor) -> rl.Color {
 
 @(private = "file")
 DrawPolygonFcn :: proc "c" (
+    transform: box2d.Transform,
 	vertices: [^][2]f32,
 	vertexCount: i32,
 	color: box2d.HexColor,
@@ -187,10 +188,10 @@ DrawCircleFcn :: proc "c" (center: [2]f32, radius: f32, color: box2d.HexColor, c
 
 	rl.DrawCircleLinesV(center * scale, radius * scale, col)
 }
-
 @(private = "file")
 DrawSolidCircleFcn :: proc "c" (
 	transform: box2d.Transform,
+    center: [2]f32,
 	radius: f32,
 	color: box2d.HexColor,
 	ctx: rawptr,
@@ -229,7 +230,7 @@ DrawSolidCapsuleFcn :: proc "c" (p1, p2: [2]f32, radius: f32, color: box2d.HexCo
 }
 
 @(private = "file")
-DrawSegmentFcn :: proc "c" (p1, p2: [2]f32, color: box2d.HexColor, ctx: rawptr) {
+DrawLineFcn :: proc "c" (p1, p2: [2]f32, color: box2d.HexColor, ctx: rawptr) {
 	context = runtime.default_context()
 	col := hexToCol(color)
 	scale := (camera.state.cs > 0) ? camera.state.cs : 10.0

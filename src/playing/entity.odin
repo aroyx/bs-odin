@@ -100,9 +100,9 @@ BombData :: struct {
 }
 
 ArrowData :: struct {
-	start_pos, dir: [2]f32,
-	strength, collision_timer:       f32,
-	shooter:        EntityHandle,
+	start_pos, dir:            [2]f32,
+	strength, collision_timer: f32,
+	shooter:                   EntityHandle,
 }
 
 @(private)
@@ -163,14 +163,14 @@ generateEntities :: proc() {
 	playerBody := box2d.DefaultBodyDef()
 	playerBody.position = {player_pos.x / camera.state.cs, (player_pos.y / camera.state.cs) + 0.01}
 	playerBody.type = .dynamicBody
-	playerBody.fixedRotation = true
+	playerBody.motionLocks.angularZ = true
 	playerBody.linearDamping = 10
 
 	player_physics_id := box2d.CreateBody(physics.phyWorld, playerBody)
 
 	playerBox := box2d.MakeRoundedBox(0.2, 0.08, 0.1)
 	playerShapeDef := box2d.DefaultShapeDef()
-	_ = box2d.CreatePolygonShape(player_physics_id, playerShapeDef, &playerBox)
+	_ = box2d.CreatePolygonShape(player_physics_id, playerShapeDef, playerBox)
 
 	p_entity := Entity {
 		pos        = player_pos,
@@ -199,14 +199,14 @@ generateEntities :: proc() {
 		enemyBody := box2d.DefaultBodyDef()
 		enemyBody.position = {e_pos.x / camera.state.cs, e_pos.y / camera.state.cs}
 		enemyBody.type = .dynamicBody
-		enemyBody.fixedRotation = true
+		enemyBody.motionLocks.angularZ = true
 		enemyBody.linearDamping = 10
 
 		e_phy_id := box2d.CreateBody(physics.phyWorld, enemyBody)
 
 		enemyBox := box2d.MakeRoundedBox(0.2, 0.08, 0.1)
 		enemyShapeDef := box2d.DefaultShapeDef()
-		_ = box2d.CreatePolygonShape(e_phy_id, enemyShapeDef, &enemyBox)
+		_ = box2d.CreatePolygonShape(e_phy_id, enemyShapeDef, enemyBox)
 
 		e_entity := Entity {
 			pos        = e_pos,

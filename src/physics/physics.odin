@@ -47,7 +47,7 @@ createBoundary :: proc() {
 	boundaryId := box2d.CreateBody(phyWorld, boundaryBody)
 
 	boundaryChainDef := box2d.DefaultChainDef()
-	boundaryChainDef.count = 4
+    boundaryChainDef.pointCount = 4
 	boundaryChainDef.points = &points[0]
 	boundaryChainDef.isLoop = true
 

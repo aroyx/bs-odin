@@ -135,7 +135,7 @@ pushIslandsToPhysics :: proc() {
 
 		if linalg.distance(head, tail) < 0.001 {
 			islandChainDef.isLoop = true
-			islandChainDef.count = i32(len(island))
+			islandChainDef.pointCount = i32(len(island))
 			islandChainDef.points = raw_data(island^)
 		} else {
 			islandChainDef.isLoop = false
@@ -151,7 +151,7 @@ pushIslandsToPhysics :: proc() {
 			inject_at(island, 0, new_start)
 			append(island, new_end)
 
-			islandChainDef.count = i32(len(island))
+			islandChainDef.pointCount = i32(len(island))
 			islandChainDef.points = raw_data(island^)
 		}
 
